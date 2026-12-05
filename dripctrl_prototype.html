@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRIPCTRL — Fashion Intelligence</title>
+<style>
+:root{--bg:#160007;--panel:#21000b;--panel2:#2b0714;--cream:#f4ebdd;--muted:#bca9a0;--champ:#b89578;--line:#4b2632;--good:#b6c6a5;--warn:#e2b98c;--bad:#d99a9a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.shell{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.side{background:#100006;border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh}.brand{font-size:23px;font-weight:950;letter-spacing:2px}.tag{font-size:9px;letter-spacing:2px;color:var(--champ);margin-top:2px}.navlabel{font-size:10px;color:#987f78;letter-spacing:1.7px;margin:32px 10px 10px}.nav button{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;color:#c8b8ae;padding:11px 12px;border-radius:10px;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{background:#32101d;color:var(--cream)}.ico{width:20px;text-align:center;color:var(--champ)}.sidebottom{position:absolute;bottom:20px;left:16px;right:16px;color:#9d8981;font-size:12px;border-top:1px solid var(--line);padding-top:15px}
+main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}.eyebrow{color:var(--champ);font-size:10px;letter-spacing:2px;font-weight:700}.h1{font-size:clamp(27px,4vw,42px);font-weight:900;letter-spacing:-1.5px;margin:5px 0}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}.btn{background:var(--cream);color:#260713;border:0;border-radius:8px;padding:10px 15px;font-weight:800}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--cream)}.btn.small{font-size:12px;padding:7px 10px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.card{background:linear-gradient(145deg,#2a0713,#1e000a);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.statlabel{color:var(--muted);font-size:12px}.stat{font-size:29px;font-weight:850;margin:8px 0 2px;letter-spacing:-1px}.delta{font-size:11px;color:var(--good)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 13px}.sectionhead h2{margin:0;font-size:19px;letter-spacing:-.4px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.hero{background:radial-gradient(ellipse at 80% 10%,#4b1428 0,transparent 45%),linear-gradient(120deg,#310817,#1b0009);border:1px solid #5a2a39;border-radius:19px;padding:25px;display:flex;justify-content:space-between;gap:20px;overflow:hidden;position:relative}.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.05;max-width:500px;margin:8px 0 12px;letter-spacing:-1.3px}.hero p{color:#d3c1b6;max-width:440px;font-size:13px}.heroart{min-width:190px;display:flex;align-items:center;justify-content:center;gap:9px;transform:rotate(-4deg)}.hanger{height:135px;width:67px;border:1px solid #8e6b65;border-radius:8px 8px 18px 18px;position:relative;background:linear-gradient(135deg,#5b1a30,#25000d);box-shadow:0 18px 35px #0a0005}.hanger:before{content:"";position:absolute;width:20px;height:20px;border:2px solid #b89578;border-bottom:0;border-radius:15px 15px 0 0;left:22px;top:-17px}.hanger:nth-child(2){height:155px;background:linear-gradient(135deg,#b6a18b,#513d38)}.hanger:nth-child(3){height:120px;background:linear-gradient(135deg,#382a30,#10090d)}
+.rack{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}.item{min-width:155px;max-width:190px;flex:1;scroll-snap-align:start;background:#260713;border:1px solid var(--line);border-radius:13px;padding:12px}.garment{height:115px;border-radius:9px;background:linear-gradient(140deg,#3c1524,#170009);display:flex;align-items:center;justify-content:center;margin-bottom:10px;position:relative;overflow:hidden}.shape{width:67px;height:82px;background:#6b263d;clip-path:polygon(24% 0,39% 8%,61% 8%,76% 0,100% 20%,82% 39%,73% 30%,78% 100%,22% 100%,27% 30%,18% 39%,0 20%);filter:drop-shadow(0 8px 8px #080006)}.item:nth-child(2) .shape{background:#c0aa91;clip-path:polygon(18% 0,38% 8%,62% 8%,82% 0,100% 18%,83% 33%,75% 28%,73% 100%,27% 100%,25% 28%,17% 33%,0 18%)}.item:nth-child(3) .shape{background:#3a3438}.item:nth-child(4) .shape{background:#9b6b4e}.status{font-size:9px;letter-spacing:1px;color:var(--warn);font-weight:800}.item strong{display:block;font-size:13px;margin:3px 0}.item small{color:var(--muted);font-size:11px}.arrow{float:right;color:var(--champ)}
+.two{grid-template-columns:1.25fr .75fr}.bars{display:flex;align-items:end;gap:9px;height:145px;padding:12px 4px 0}.barwrap{flex:1;text-align:center;color:var(--muted);font-size:10px}.bar{background:linear-gradient(#b89578,#6d3447);border-radius:5px 5px 0 0;min-height:8px;margin-bottom:7px}.insight{border-left:2px solid var(--champ);padding:3px 0 3px 12px;margin:12px 0;color:#dfd0c4;font-size:13px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:var(--muted);font-weight:600;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:12px 10px;border-bottom:1px solid #3a1c27}.badge{border-radius:99px;padding:4px 8px;font-size:10px;background:#432313;color:var(--warn);white-space:nowrap}.badge.good{background:#243022;color:var(--good)}.badge.bad{background:#431b23;color:#e3a1a1}
+.view{display:none}.view.active{display:block}.formrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.field{background:#160007;border:1px solid var(--line);border-radius:8px;color:var(--cream);padding:11px;min-width:150px;flex:1}.empty{border:1px dashed #704152;border-radius:13px;padding:26px;text-align:center;color:var(--muted)}.connectgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.connect{padding:18px;border:1px solid var(--line);border-radius:13px;background:#260713}.connect .logo{font-size:24px;margin-bottom:10px}.mobilehead{display:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:4px;margin-top:12px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;margin:0;padding:8px 10px;font-size:12px}.brandrow{display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.connectgrid{grid-template-columns:1fr 1fr}.heroart{min-width:125px}.hanger{width:48px;height:105px}.hanger:nth-child(2){height:120px}}
+@media(max-width:520px){main{padding:22px 14px}.hero{padding:20px}.heroart{gap:5px;min-width:105px}.hanger{width:38px;height:90px}.hanger:nth-child(2){height:105px}.hanger:nth-child(3){height:80px}.connectgrid{grid-template-columns:1fr}.top{align-items:flex-start}.top .pill{display:none}.tablewrap{overflow:auto}.stats .card{padding:14px}.stat{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brandrow"><div><div class="brand">DRIPCTRL</div><div class="tag">CONTROL THE DRIP.</div></div><span class="pill">DEMO WORKSPACE</span></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
+  <button data-view="products"><span class="ico">◇</span>Products</button>
+  <button data-view="demand"><span class="ico">＋</span>Demand Validator</button>
+  <button data-view="operations"><span class="ico">▤</span>Operations</button>
+  <button data-view="customers"><span class="ico">◎</span>Customers</button>
+  <button data-view="performance"><span class="ico">↗</span>Performance</button>
+  <button data-view="connections"><span class="ico">⌁</span>Store connections</button>
+  <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="sidebottom">Fashion intelligence for independent brands<br><span style="color:#b89578">Preview build · Sample data</span></div>
+</aside>
+<main>
+<div class="top"><div><div class="eyebrow" id="eyebrow">BRAND COMMAND CENTRE</div><div class="h1" id="pagetitle">Your stock. Your next move.</div><div class="sub" id="pagesub">A clearer view of what is happening across your brand.</div></div><span class="pill">● Demo data · Not live synced</span></div>
+
+<section class="view active" id="overview">
+ <div class="hero"><div><div class="eyebrow">DRIPCTRL INTELLIGENCE</div><h2>DON'T JUST MANAGE YOUR BRAND.<br>UNDERSTAND IT.</h2><p>See what is moving, what needs attention and what deserves your next decision — all in one place.</p><button class="btn" onclick="show('products')">Explore intelligence →</button></div><div class="heroart"><div class="hanger"></div><div class="hanger"></div><div class="hanger"></div></div></div>
+ <div class="grid stats">
+  <div class="card"><div class="statlabel">Total revenue</div><div class="stat">₹2.84L</div><div class="delta">↑ 12.8% vs last period</div></div>
+  <div class="card"><div class="statlabel">Orders</div><div class="stat">186</div><div class="delta">↑ 8.4% vs last period</div></div>
+  <div class="card"><div class="statlabel">Products needing action</div><div class="stat">4</div><div class="delta" style="color:var(--warn)">2 urgent · 2 watch</div></div>
+  <div class="card"><div class="statlabel">Estimated gross margin</div><div class="stat">58.2%</div><div class="delta">Based on sample cost data</div></div>
+ </div>
+ <div class="sectionhead"><div><h2>Action Rack</h2><p>Only products that need your attention right now.</p></div><span class="pill">Swipe to explore →</span></div>
+ <div class="rack">
+  <div class="item"><div class="garment"><div class="shape"></div></div><div class="status">LOW STOCK <span class="arrow">↗</span></div><strong>Core Boxy Tee</strong><small>7 units left · Size M running low</small></div>
+  <div class="item"><div class="garment"><div class="shape"></div></div><div class="status">RESTOCK SOON <span class="arrow">↗</span></div><strong>Heavyweight Hoodie</strong><small>Sales velocity rising</small></div>
+  <div class="item"><div class="garment"><div class="shape"></div></div><div class="status">SLOW MOVING <span class="arrow">↗</span></div><strong>Washed Cargo</strong><small>Low sales in the last 30 days</small></div>
+  <div class="item"><div class="garment"><div class="shape"></div></div><div class="status">HIGH RETURNS <span class="arrow">↗</span></div><strong>Relaxed Denim</strong><small>Fit-related returns increasing</small></div>
+ </div>
+ <div class="grid two">
+  <div><div class="sectionhead"><div><h2>Stock Pulse</h2><p>Quick inventory health check.</p></div><button class="btn secondary small" onclick="show('operations')">View operations</button></div><div class="card"><div class="grid stats" style="grid-template-columns:repeat(3,1fr);margin:0"><div><div class="stat">68%</div><div class="statlabel">Healthy</div></div><div><div class="stat">21%</div><div class="statlabel">Watch</div></div><div><div class="stat">11%</div><div class="statlabel">Critical</div></div></div><div style="height:9px;background:#482735;border-radius:9px;display:flex;overflow:hidden;margin-top:18px"><div style="width:68%;background:#b6c6a5"></div><div style="width:21%;background:#b89578"></div><div style="width:11%;background:#a34f59"></div></div></div></div>
+  <div><div class="sectionhead"><div><h2>Today's intelligence</h2><p>Signals from your sample store data.</p></div></div><div class="card"><div class="insight">Your heavyweight hoodie is selling faster this week. Check size availability before the next campaign.</div><div class="insight">Relaxed Denim returns are above its usual level. Review size guide and fit notes.</div><div class="insight">Washed Cargo has stock available but slower sell-through. Consider testing a new product page.</div></div></div>
+ </div>
+</section>
+
+<section class="view" id="products">
+ <div class="grid stats"><div class="card"><div class="statlabel">Active products</div><div class="stat">32</div></div><div class="card"><div class="statlabel">Best performer</div><div class="stat">Hoodie</div><div class="delta">Sample top seller</div></div><div class="card"><div class="statlabel">Slow movers</div><div class="stat">5</div></div><div class="card"><div class="statlabel">Return rate</div><div class="stat">4.6%</div></div></div>
+ <div class="sectionhead"><div><h2>Product Intelligence</h2><p>Understand performance by product, size and colour.</p></div><button class="btn small" onclick="alert('Demo: product import flow. Live store connection is not enabled yet.')">＋ Add product</button></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>STOCK</th><th>TOP SIZE</th><th>RETURN RATE</th><th>STATUS</th></tr></thead><tbody>
+ <tr><td>Heavyweight Hoodie</td><td>86</td><td>14</td><td>L</td><td>2.1%</td><td><span class="badge good">Rising</span></td></tr>
+ <tr><td>Core Boxy Tee</td><td>74</td><td>7</td><td>M</td><td>3.2%</td><td><span class="badge">Low stock</span></td></tr>
+ <tr><td>Relaxed Denim</td><td>39</td><td>28</td><td>32</td><td>8.7%</td><td><span class="badge bad">Returns watch</span></td></tr>
+ <tr><td>Washed Cargo</td><td>18</td><td>61</td><td>30</td><td>2.8%</td><td><span class="badge bad">Slow moving</span></td></tr>
+ </tbody></table></div>
+ <div class="grid two"><div class="card"><h3>Size intelligence</h3><p class="sub">Sample hoodie sales distribution</p><div class="bars"><div class="barwrap"><div class="bar" style="height:35%"></div>XS</div><div class="barwrap"><div class="bar" style="height:60%"></div>S</div><div class="barwrap"><div class="bar" style="height:95%"></div>M</div><div class="barwrap"><div class="bar" style="height:80%"></div>L</div><div class="barwrap"><div class="bar" style="height:42%"></div>XL</div></div></div><div class="card"><h3>Product insight</h3><div class="insight">Size M and L account for the largest share of hoodie sales in this sample.</div><div class="insight">A restock decision should also consider supplier lead time, margin and upcoming demand.</div></div></div>
+</section>
+
+<section class="view" id="demand">
+ <div class="hero"><div><div class="eyebrow">BEFORE YOU MANUFACTURE</div><h2>TEST THE INTEREST.<br>THEN MAKE THE MOVE.</h2><p>Launch a concept page, collect genuine customer interest and compare ideas before committing to production.</p></div><div class="heroart"><div class="hanger"></div><div class="hanger"></div></div></div>
+ <div class="sectionhead"><div><h2>Create a demand test</h2><p>Demo form — creates a local preview campaign only.</p></div></div>
+ <div class="card"><div class="formrow"><input class="field" id="concept" placeholder="Product concept (e.g. Vintage zip hoodie)"><input class="field" id="price" type="number" placeholder="Expected selling price ₹"><input class="field" id="cost" type="number" placeholder="Estimated production cost ₹"></div><div class="formrow"><input class="field" id="desc" placeholder="Short product description"><button class="btn" onclick="addCampaign()">Create test campaign →</button></div></div>
+ <div class="sectionhead"><div><h2>Your concept tests</h2><p>Interest is not the same as confirmed orders.</p></div></div>
+ <div class="grid two" id="campaigns"><div class="card"><div class="eyebrow">SAMPLE CAMPAIGN</div><h3>Vintage Zip Hoodie</h3><div class="stat">128</div><div class="statlabel">Waitlist sign-ups · sample data</div><p class="sub">Interest is encouraging; validate price, audience quality and conversion before manufacturing.</p></div><div class="card"><div class="eyebrow">SAMPLE CAMPAIGN</div><h3>Utility Wide-Leg Cargo</h3><div class="stat">76</div><div class="statlabel">Waitlist sign-ups · sample data</div><p class="sub">Compare interest growth and price feedback with other concepts.</p></div></div>
+</section>
+
+<section class="view" id="operations">
+ <div class="grid stats"><div class="card"><div class="statlabel">Total units</div><div class="stat">1,248</div></div><div class="card"><div class="statlabel">Low stock SKUs</div><div class="stat">6</div></div><div class="card"><div class="statlabel">Open orders</div><div class="stat">23</div></div><div class="card"><div class="statlabel">Supplier lead time</div><div class="stat">12 days</div></div></div>
+ <div class="sectionhead"><div><h2>Inventory & restock planner</h2><p>Use sales velocity and lead time together; suggestions are not automatic purchase orders.</p></div><button class="btn secondary small" onclick="alert('Demo: CSV inventory import is not connected in this preview.')">Import CSV</button></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>PRODUCT</th><th>AVAILABLE</th><th>AVG. DAILY SALES</th><th>EST. DAYS LEFT</th><th>NEXT ACTION</th></tr></thead><tbody>
+ <tr><td>Core Boxy Tee</td><td>7</td><td>2.1</td><td>3.3</td><td><span class="badge bad">Review restock</span></td></tr>
+ <tr><td>Heavyweight Hoodie</td><td>14</td><td>1.8</td><td>7.8</td><td><span class="badge">Plan soon</span></td></tr>
+ <tr><td>Relaxed Denim</td><td>28</td><td>0.9</td><td>31.1</td><td><span class="badge good">Healthy</span></td></tr>
+ </tbody></table></div>
+ <div class="grid two"><div class="card"><h3>Drop planner</h3><p class="sub">Keep a collection launch on track.</p><div class="insight">01 · Sampling — In progress</div><div class="insight">02 · Production — Awaiting approval</div><div class="insight">03 · Photography — Not started</div><div class="insight">04 · Launch — Date not set</div></div><div class="card"><h3>Return detective</h3><p class="sub">Sample return reasons</p><div class="insight">Fit / sizing · 48%</div><div class="insight">Colour expectation · 24%</div><div class="insight">Quality concern · 16%</div><div class="insight">Other · 12%</div></div></div>
+</section>
+
+<section class="view" id="customers">
+ <div class="grid stats"><div class="card"><div class="statlabel">Total customers</div><div class="stat">1,092</div></div><div class="card"><div class="statlabel">Repeat customer rate</div><div class="stat">26%</div></div><div class="card"><div class="statlabel">Average order value</div><div class="stat">₹1,528</div></div><div class="card"><div class="statlabel">At-risk customers</div><div class="stat">84</div></div></div>
+ <div class="sectionhead"><div><h2>Customer intelligence</h2><p>Understand repeat purchases and customer patterns using authorised store data.</p></div></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>SEGMENT</th><th>CUSTOMERS</th><th>BEHAVIOUR</th><th>OPPORTUNITY</th></tr></thead><tbody><tr><td>Repeat buyers</td><td>284</td><td>Purchased more than once</td><td>Early access to new drops</td></tr><tr><td>First-time buyers</td><td>724</td><td>One completed order</td><td>Improve second-purchase journey</td></tr><tr><td>Inactive</td><td>84</td><td>No recent purchase</td><td>Relevant re-engagement test</td></tr></tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Privacy by design</h3><p class="sub">Customer information should only be accessed with the store owner's permission, protected by role-based access, and used in line with applicable privacy rules.</p></div>
+</section>
+
+<section class="view" id="performance">
+ <div class="grid stats"><div class="card"><div class="statlabel">Revenue</div><div class="stat">₹2.84L</div><div class="delta">↑ 12.8%</div></div><div class="card"><div class="statlabel">Gross profit estimate</div><div class="stat">₹1.65L</div></div><div class="card"><div class="statlabel">Average order value</div><div class="stat">₹1,528</div></div><div class="card"><div class="statlabel">Return rate</div><div class="stat">4.6%</div></div></div>
+ <div class="grid two"><div class="card"><h3>Revenue trend</h3><p class="sub">Illustrative weekly revenue · sample data</p><div class="bars"><div class="barwrap"><div class="bar" style="height:44%"></div>W1</div><div class="barwrap"><div class="bar" style="height:59%"></div>W2</div><div class="barwrap"><div class="bar" style="height:48%"></div>W3</div><div class="barwrap"><div class="bar" style="height:72%"></div>W4</div><div class="barwrap"><div class="bar" style="height:90%"></div>W5</div><div class="barwrap"><div class="bar" style="height:100%"></div>W6</div></div></div><div class="card"><h3>Profit intelligence</h3><p class="sub">A useful margin needs all relevant costs.</p><div class="insight">Product cost · ₹520</div><div class="insight">Packaging · ₹35</div><div class="insight">Shipping · ₹70</div><div class="insight">Fees / discounts / returns · add actual values</div><div class="eyebrow" style="margin-top:12px">NET PROFIT SHOULD INCLUDE ALL COSTS</div></div></div>
+</section>
+
+<section class="view" id="connections">
+ <div class="hero"><div><div class="eyebrow">UNIVERSAL STORE CONNECTOR</div><h2>YOUR STORE STAYS YOURS.</h2><p>Keep your existing domain, hosting and checkout. DRIPCTRL connects to the commerce data behind your store where a supported integration is available.</p></div><div class="heroart"><div class="hanger"></div><div class="hanger"></div></div></div>
+ <div class="sectionhead"><div><h2>Connect a platform</h2><p>These are planned connection types. Nothing is live in this demo.</p></div></div>
+ <div class="grid connectgrid">
+  <div class="connect"><div class="logo">🛍</div><h3>Shopify</h3><p class="sub">Native API integration</p><span class="badge">Planned</span></div>
+  <div class="connect"><div class="logo">◉</div><h3>WooCommerce</h3><p class="sub">WordPress store API</p><span class="badge">Planned</span></div>
+  <div class="connect"><div class="logo">⌘</div><h3>Custom website</h3><p class="sub">Universal API / SDK</p><span class="badge">Planned</span></div>
+  <div class="connect"><div class="logo">▲</div><h3>Netlify / Vercel</h3><p class="sub">Connect commerce backend, not just hosting</p><span class="badge">Custom setup</span></div>
+  <div class="connect"><div class="logo">🔥</div><h3>Firebase hosting</h3><p class="sub">Connect API or database service securely</p><span class="badge">Custom setup</span></div>
+  <div class="connect"><div class="logo">⇧</div><h3>CSV import</h3><p class="sub">Products, inventory and orders</p><span class="badge">Planned</span></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>How the universal connection works</h3><div class="insight">1. Store owner authorises access with scoped permissions.</div><div class="insight">2. Connector maps products, variants, orders, stock and returns into a common format.</div><div class="insight">3. Secure sync jobs update the brand workspace and report failures.</div><div class="insight">4. Each brand's data remains isolated from every other brand.</div><p class="sub">A hosting provider such as Netlify or Vercel does not automatically contain order or inventory data. A commerce backend or API is still required.</p></div>
+</section>
+
+<section class="view" id="settings">
+ <div class="card"><div class="eyebrow">WORKSPACE SETTINGS</div><h2>Brand profile</h2><div class="formrow"><input class="field" value="Your brand name" aria-label="Brand name"><select class="field"><option>India · INR ₹</option><option>USD $</option><option>GBP £</option></select></div><button class="btn" onclick="alert('Demo only: settings are not saved to a server.')">Save changes</button></div>
+ <div class="grid two" style="margin-top:14px"><div class="card"><h3>Team & permissions</h3><p class="sub">Invite team members and assign roles in a future release.</p><span class="badge">Planned</span></div><div class="card"><h3>Security</h3><p class="sub">Tenant isolation, encrypted credentials, role-based access and audit logs are required before production.</p><span class="badge">Architecture requirement</span></div></div>
+</section>
+</main></div>
+<script>
+const meta={
+overview:['BRAND COMMAND CENTRE','Your stock. Your next move.','A clearer view of what is happening across your brand.'],
+products:['PRODUCT INTELLIGENCE','Know what is working.','Product, size, colour, sales velocity and return patterns.'],
+demand:['DEMAND VALIDATOR','Validate before you manufacture.','Measure genuine interest before committing production costs.'],
+operations:['OPERATIONS','Keep every moving part in view.','Inventory, restocking, returns and collection planning.'],
+customers:['CUSTOMER INTELLIGENCE','Understand your customers.','Repeat purchases, customer segments and retention signals.'],
+performance:['PERFORMANCE','See the numbers behind the brand.','Revenue, costs, margins and sales trends.'],
+connections:['STORE CONNECTIONS','Bring every store into one view.','Connect commerce data without forcing a website migration.'],
+settings:['SETTINGS','Make DRIPCTRL yours.','Workspace preferences, team access and security.']
+};
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let m=meta[id];document.getElementById('eyebrow').textContent=m[0];document.getElementById('pagetitle').textContent=m[1];document.getElementById('pagesub').textContent=m[2];window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)});
+function addCampaign(){let n=document.getElementById('concept').value.trim(),p=document.getElementById('price').value,c=document.getElementById('cost').value,d=document.getElementById('desc').value.trim();if(!n||!p||!c){alert('Add a concept, selling price and production cost first.');return}let card=document.createElement('div');card.className='card';let margin=((Number(p)-Number(c))/Number(p)*100).toFixed(1);card.innerHTML='<div class="eyebrow">NEW LOCAL DEMO</div><h3></h3><div class="stat">0</div><div class="statlabel">Waitlist sign-ups · campaign not published</div><p class="sub"></p><span class="badge">Draft concept</span>';card.querySelector('h3').textContent=n;card.querySelector('p').textContent=(d||'No description added.')+' Estimated gross margin before other costs: '+margin+'%.';document.getElementById('campaigns').prepend(card);['concept','price','cost','desc'].forEach(id=>document.getElementById(id).value='')}
+</script>
+</body></html>
